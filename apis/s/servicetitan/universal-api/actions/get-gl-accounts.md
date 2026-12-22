@@ -1,6 +1,6 @@
 # ServiceTitan: Get GL Accounts
 
-
+Retrieves General Ledger accounts that match the given criteria
 
 ```
 GET https://connect.mindcloud.co/v1/universal/servicetitan/latest/actions/get-gl-accounts
@@ -40,13 +40,13 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |
 | `active` | list<string> | no |  |
-| `ids` | string | no | Accepts multiple values as an array. |
-| `names` | string | no | Accepts multiple values in one string. |
-| `numbers` | string | no | Accepts multiple values as an array. |
+| `ids` | string | no | Comma-delimited list of account IDs, maximum 50 items Accepts multiple values as an array. |
+| `names` | string | no | Comma-delimited list of account names, maximum 50 items Accepts multiple values in one string. |
+| `numbers` | string | no | Comma-delimited list of account numbers, maximum 50 items Accepts multiple values as an array. |
 | `types` | string | no | Comma-delimited list of account types, maximum 50 items. Accepts multiple values as an array. |
 | `subtypes` | string | no | Comma-delimited list of account subtypes, maximum 50 items Accepts multiple values as an array. |
 | `description` | string | no | A substring that must be contained in the account description |
-| `source` | string | no | Account source Values: [Undefined, AccountingSystem, ManuallyCreated, PublicApi] |
+| `source` | list<string> | no | Account source Values: [Undefined, AccountingSystem, ManuallyCreated, PublicApi] |
 | `modifiedBefore` | string | no | Return items modified before certain date/time (in UTC) |
 | `modifiedOnOrAfter` | string | no | Return items modified on or after certain date/time (in UTC) |
 | `createdBefore` | string | no | Return items created before certain date/time (in UTC) |
@@ -57,7 +57,51 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
 
 ## Response
 
-The response envelope is `{ "success": true, "data": [...], "meta": {} }`. The `data` schema for this action is dynamic; it mirrors what the native ServiceTitan API returns.
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "active": true,
+      "createdOn": "string",
+      "defaultAccountType": {},
+      "description": "string",
+      "externalId": {},
+      "id": 1,
+      "isIntacctBankAccount": true,
+      "isIntacctGlGroup": true,
+      "isIntacctGroup": true,
+      "modifiedOn": "string",
+      "name": "Ava Chen",
+      "number": "string",
+      "source": "string",
+      "subtype": "string",
+      "type": "string"
+    }
+  ],
+  "meta": {}
+}
+```
+
+### Response fields
+
+| Key | Type | Description |
+| --- | --- | --- |
+| `active` | boolean |  |
+| `createdOn` | string |  |
+| `defaultAccountType` | object |  |
+| `description` | string |  |
+| `externalId` | object |  |
+| `id` | number |  |
+| `isIntacctBankAccount` | boolean |  |
+| `isIntacctGlGroup` | boolean |  |
+| `isIntacctGroup` | boolean |  |
+| `modifiedOn` | string |  |
+| `name` | string |  |
+| `number` | string |  |
+| `source` | string |  |
+| `subtype` | string |  |
+| `type` | string |  |
 
 ## Native endpoint
 

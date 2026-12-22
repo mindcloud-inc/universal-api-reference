@@ -7,11 +7,7 @@ A consolidated summary of QuickBooks Online's API configuration and 37 documente
 
 ## Authentication
 
-### MindCloud Integration
-
-### Credentials
-
-- **Quickbooks Environment:** `quickbooksEnvironment` · optional
+### OAuth 2.0 — Production
 
 Register an OAuth application with the provider to obtain client credentials and configure its redirect URI.
 

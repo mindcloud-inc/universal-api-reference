@@ -1,6 +1,6 @@
 # ServiceTitan: Get GL Account Types
 
-
+Retrieves General Ledger account types that match the given criteria
 
 ```
 GET https://connect.mindcloud.co/v1/universal/servicetitan/latest/actions/get-gl-account-types
@@ -29,11 +29,45 @@ const response = await fetch(`https://connect.mindcloud.co/v1/universal/servicet
 const { success, data } = await response.json();
 ```
 
+## Inputs
 
+Arguments are sent as query string parameters ([conventions](../arguments.md)).
+
+| Key | Type | Required | Description |
+| --- | --- | --- | --- |
+| `ids` | string | no | Comma-delimited list of account type IDs, maximum 50 items |
+| `names` | string | no | Comma-delimited list of account type names, maximum 50 items |
+| `active` | list<string> | no | What kind of items should be returned (only active items will be returned by default) |
 
 ## Response
 
-The response envelope is `{ "success": true, "data": [...], "meta": {} }`. The `data` schema for this action is dynamic; it mirrors what the native ServiceTitan API returns.
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "active": true,
+      "createdOn": "string",
+      "id": 1,
+      "modifiedOn": "string",
+      "name": "Ava Chen",
+      "parentTypeId": {}
+    }
+  ],
+  "meta": {}
+}
+```
+
+### Response fields
+
+| Key | Type | Description |
+| --- | --- | --- |
+| `active` | boolean |  |
+| `createdOn` | string |  |
+| `id` | number |  |
+| `modifiedOn` | string |  |
+| `name` | string |  |
+| `parentTypeId` | object |  |
 
 ## Native endpoint
 

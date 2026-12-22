@@ -4,7 +4,7 @@ Microsoft Dynamics 365 Business Central
 
 - **Interactive docs:** https://mindcloud.co/docs/universal/rest/microsoftDynamics365BC/latest
 - **Category:** Commerce / ERP
-- **Actions:** 90
+- **Actions:** 94
 - **OpenAPI specification:** [openapi.json](openapi.json)
 
 ## Quickstart
@@ -20,7 +20,7 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/microsoftDynamics365BC/la
   -H "Authorization: Bearer $MINDCLOUD_API_KEY"
 ```
 
-## Actions (90)
+## Actions (94)
 
 ### Addresses
 
@@ -46,6 +46,7 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/microsoftDynamics365BC/la
 | --- | --- | --- |
 | [Create Costumer ODataV4](actions/create-costumer-o-data-v4.md) | POST |  |
 | [Create Customer](actions/create-customer.md) | POST |  |
+| [Create Customer ODataV4 - With Address 2](actions/create-customer-o-data-v4-with-address2.md) | POST |  |
 | [Create Customer SSI](actions/create-customer-ssi.md) | POST |  |
 | [List Customer Payment ODataV4 API V2](actions/list-customer-payment-o-data-v4-apiv2.md) | GET |  |
 | [List Customers](actions/list-customers.md) | GET |  |
@@ -58,8 +59,16 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/microsoftDynamics365BC/la
 | [List Vendors](actions/list-vendors.md) | GET |  |
 | [Post Journal Lines](actions/post-journal-lines.md) | PUT |  |
 | [Update Costumer ODataV4](actions/update-costumer-o-data-v4.md) | PUT |  |
+| [Update Costumer ODataV4 - With Address 2](actions/update-costumer-o-data-v4-with-address2.md) | PUT |  |
 | [Update Costumer SSI](actions/update-costumer-ssi.md) | PUT |  |
 | [Update Dimension](actions/update-dimension.md) | PUT |  |
+
+### Invoice Lines
+
+| Action | Method | Description |
+| --- | --- | --- |
+| [Create Invoice Items Document No ODataV4](actions/create-invoice-items-document-no-o-data-v4.md) | GET |  |
+| [List Invoice Items Document No ODataV4](actions/list-invoice-items-document-no-o-data-v4.md) | GET |  |
 
 ### Invoices
 

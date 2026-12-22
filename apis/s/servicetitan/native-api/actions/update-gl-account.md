@@ -1,10 +1,13 @@
 # Update GL Account with ServiceTitan
 
+Updates General Ledger account.
+
 ## Endpoint
 
 - **Method:** `PATCH`
 - **Path:** `accounting/v2/tenant/{tenant}/gl-accounts/:id`
 - **Base URL:** `https://{baseUrl}/`
+- **Official documentation:** [Update GL Account](https://developer.servicetitan.io/docs/apis/tenant-accounting-v2/endpoints/GlAccounts_UpdateAccount)
 
 ## Parameters
 

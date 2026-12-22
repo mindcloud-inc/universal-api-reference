@@ -1,6 +1,6 @@
 # ServiceTitan: Native API Reference
 
-A consolidated summary of ServiceTitan's API configuration and 146 documented operations, with links to official documentation.
+A consolidated summary of ServiceTitan's API configuration and 147 documented operations, with links to official documentation.
 
 - **Official docs:** https://developer.servicetitan.io/api-details/#api=tenant-crm-v2
 - **API base URL:** `https://{baseUrl}/`
@@ -45,7 +45,7 @@ The next-page cursor is read from `continueFrom`. The current page number is rea
 
 Use `pageSize` in the query string to set the page size (default 50; accepted range 1–1000). Use `page` in the query string to choose the page; numbering starts at 1.
 
-## Endpoints (146 documented)
+## Endpoints (147 documented)
 
 | Operation | Method & path | Vendor docs |
 | --- | --- | --- |
@@ -57,7 +57,7 @@ Use `pageSize` in the query string to set the page size (default 50; accepted ra
 | [Create Customer Contact](actions/create-customer-contact.md) | `POST crm/v2/tenant/{{credentials.tenant}}/customers/:id/contacts` | [docs](https://developer.servicetitan.io/api-details/#api=tenant-crm-v2&operation=Customers_CreateContact) |
 | [Create Customer Membership](actions/create-customer-membership.md) | `POST memberships/v2/tenant/{{credentials.tenant}}/memberships/sale` | [docs](https://developer.servicetitan.io/api-details/#api=tenant-memberships-v2&operation=CustomerMemberships_Create) |
 | [Create Estimate](actions/create-estimate.md) | `POST sales/v2/tenant/{{credentials.tenant}}/estimates` | [docs](https://developer.servicetitan.io/docs/apis/tenant-salestech-v2/endpoints/Estimates_Create) |
-| [Create GL Account](actions/create-gl-account.md) | `POST accounting/v2/tenant/{{credentials.tenant}}/gl-accounts` |  |
+| [Create GL Account](actions/create-gl-account.md) | `POST accounting/v2/tenant/{{credentials.tenant}}/gl-accounts` | [docs](https://developer.servicetitan.io/docs/apis/tenant-accounting-v2/endpoints/GlAccounts_CreateAccount) |
 | [Create Job](actions/create-job.md) | `POST jpm/v2/tenant/{{credentials.tenant}}/jobs` |  |
 | [Create Job Note](actions/create-job-note.md) | `POST jpm/v2/tenant/{{credentials.tenant}}/jobs/:id/notes` | [docs](https://developer.servicetitan.io/api-details/#api=tenant-jpm-v2&operation=Projects_CreateNote) |
 | [Create Location](actions/create-location.md) | `POST crm/v2/tenant/{{credentials.tenant}}/locations` |  |
@@ -99,8 +99,8 @@ Use `pageSize` in the query string to set the page size (default 50; accepted ra
 | [Get Estimates](actions/get-estimates.md) | `GET sales/v2/tenant/{{credentials.tenant}}/estimates` | [docs](https://developer.servicetitan.io/docs/apis/tenant-salestech-v2/endpoints/Estimates_GetList) |
 | [Get Forms](actions/get-forms.md) | `GET forms/v2/tenant/{{credentials.tenant}}/forms?:from&:includeRecentChanges` |  |
 | [Get Forms Submissions](actions/get-forms-submissions.md) | `GET forms/v2/tenant/{{credentials.tenant}}/submissions` |  |
-| [Get GL Account Types](actions/get-gl-account-types.md) | `GET accounting/v2/tenant/{{credentials.tenant}}/gl-accounts/types` |  |
-| [Get GL Accounts](actions/get-gl-accounts.md) | `GET accounting/v2/tenant/{{credentials.tenant}}/gl-accounts` |  |
+| [Get GL Account Types](actions/get-gl-account-types.md) | `GET accounting/v2/tenant/{{credentials.tenant}}/gl-accounts/types` | [docs](https://developer.servicetitan.io/docs/apis/tenant-accounting-v2/endpoints/GlAccounts_GetTypeList) |
+| [Get GL Accounts](actions/get-gl-accounts.md) | `GET accounting/v2/tenant/{{credentials.tenant}}/gl-accounts` | [docs](https://developer.servicetitan.io/docs/apis/tenant-accounting-v2/endpoints/GlAccounts_GetList) |
 | [Get Invoices](actions/get-invoices.md) | `GET accounting/v2/tenant/{{credentials.tenant}}/invoices` | [docs](https://developer.servicetitan.io/api-details/#api=tenant-accounting-v2&operation=Invoices_GetList) |
 | [Get Invoices By Job Id](actions/get-invoices-by-job-id.md) | `GET accounting/v2/tenant/{{credentials.tenant}}/invoices` | [docs](https://developer.servicetitan.io/api-details/#api=tenant-accounting-v2&operation=Invoices_GetList) |
 | [Get Item Receipts](actions/get-item-receipts.md) | `GET inventory/v2/tenant/{{credentials.tenant}}/receipts` |  |
@@ -141,6 +141,7 @@ Use `pageSize` in the query string to set the page size (default 50; accepted ra
 | [Get Vendor AP Credits](actions/get-vendor-ap-credits.md) | `GET accounting/v2/tenant/{{credentials.tenant}}/ap-credits` | [docs](https://developer.servicetitan.io/docs/apis/tenant-accounting-v2/endpoints/ApCredits_GetList) |
 | [Get Vendor Bills](actions/get-vendor-bills.md) | `GET accounting/v2/tenant/{{credentials.tenant}}/inventory-bills` | [docs](https://developer.servicetitan.io/api-details/#api=tenant-accounting-v2&operation=Invoices_GetList) |
 | [List Vendors](actions/get-vendors.md) | `GET inventory/v2/tenant/{{credentials.tenant}}/vendors` | [docs](https://developer.servicetitan.io/api-details/#api=tenant-inventory-v2&operation=Vendors_GetList) |
+| [Get Well-Known GL Accounts](actions/get-well-known-gl-accounts.md) | `GET accounting/v2/tenant/{{credentials.tenant}}/gl-accounts/well-known` | [docs](https://developer.servicetitan.io/docs/apis/tenant-accounting-v2/endpoints/GlAccounts_GetWellKnownAccounts) |
 | [Get Call Reasons](actions/job-booking-get-call-reasons.md) | `GET jbce/v2/tenant/{{credentials.tenant}}/call-reasons` |  |
 | [Get Job](actions/job-planning-get-job.md) | `GET jpm/v2/tenant/{{credentials.tenant}}/jobs/:jobId` |  |
 | [Get Jobs](actions/job-planning-get-jobs.md) | `GET https://api.servicetitan.io/jpm/v2/tenant/{{credentials.tenant}}/jobs` | [docs](https://developer.servicetitan.io/api-details/#api=tenant-jpm-v2&operation=Jobs_GetList) |
@@ -180,7 +181,7 @@ Use `pageSize` in the query string to set the page size (default 50; accepted ra
 | [Update Customer Membership](actions/update-customer-membership.md) | `PATCH memberships/v2/tenant/{{credentials.tenant}}/memberships/:membershipId` | [docs](https://developer.servicetitan.io/api-details/#api=tenant-memberships-v2&operation=CustomerMemberships_Update) |
 | [Update Employee](actions/update-employee.md) | `PATCH settings/v2/tenant/{{credentials.tenant}}/employees/:id` | [docs](https://developer.servicetitan.io/api-details/#api=tenant-settings-v2&operation=Employees_GetList) |
 | [Update Employee Payroll Settings](actions/update-employee-payroll-settings.md) | `PUT payroll/v2/tenant/{{credentials.tenant}}/employees/:employee/payroll-settings` | [docs](https://developer.servicetitan.io/docs/apis/tenant-payroll-v2/endpoints/PayrollSettings_UpdateEmployeePayrollSettings) |
-| [Update GL Account](actions/update-gl-account.md) | `PATCH accounting/v2/tenant/{{credentials.tenant}}/gl-accounts/:id` |  |
+| [Update GL Account](actions/update-gl-account.md) | `PATCH accounting/v2/tenant/{{credentials.tenant}}/gl-accounts/:id` | [docs](https://developer.servicetitan.io/docs/apis/tenant-accounting-v2/endpoints/GlAccounts_UpdateAccount) |
 | [Update Invoice](actions/update-invoice.md) | `PATCH accounting/v2/tenant/{{credentials.tenant}}/invoices/:id` | [docs](https://tenant-api-credentials-portal-integration.servicetitan.io/docs/apis/tenant-accounting-v2/endpoints/Invoices_UpdateInvoice) |
 | [Update Invoice Items](actions/update-invoice-items.md) | `PATCH accounting/v2/tenant/{{credentials.tenant}}/invoices/:invoiceId/items` | [docs](https://developer.servicetitan.io/docs/apis/tenant-accounting-v2/endpoints/Invoices_UpdateInvoiceItems) |
 | [Update Job](actions/update-job.md) | `PATCH jpm/v2/tenant/{{credentials.tenant}}/jobs/:jobId` | [docs](https://developer.servicetitan.io/docs/apis/tenant-jpm-v2/endpoints/Jobs_Update) |

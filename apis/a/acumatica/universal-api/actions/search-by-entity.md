@@ -41,10 +41,11 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |
 | `entity` | string<string> | yes | Enter the exact top-level entity name defined by the connected REST endpoint, such as Lead, Case or ProjectBudget. |
-| `expand` | string | no | Use the expand parameter to specify linked and detail entities that should be expanded. By default, no linked or detail entities are expanded; that is, only fields of the top-level entity are returned. You need to explicitly specify each linked or detail entity to be expanded. (Example: to expand the Project Attributes use $expand=Attributes). Accepts multiple values as an array. |
-| `select` | string | no | When you retrieve records from Acumatica ERP you use the $select parameter to specify the fields of the entity to be returned. By default, ALL fields of the entity are returned. Accepts multiple values as an array. |
 | `filter` | string | no | Use the $filter parameter to specify conditions that determine which records should be returned from Acumatica ERP. |
+| `select` | string | no | When you retrieve records from Acumatica ERP you use the $select parameter to specify the fields of the entity to be returned. By default, ALL fields of the entity are returned. Accepts multiple values as an array. |
+| `expand` | string | no | Use the expand parameter to specify linked and detail entities that should be expanded. By default, no linked or detail entities are expanded; that is, only fields of the top-level entity are returned. You need to explicitly specify each linked or detail entity to be expanded. (Example: to expand the Project Attributes use $expand=Attributes). Accepts multiple values as an array. |
 | `custom` | string | no | Specify the fields that are not defined in the contract to be returned. For details, see $custom Parameter. |
+| `orderBy` | string | no | Example: `LastModifiedDateTime asc` |
 
 ## Response
 

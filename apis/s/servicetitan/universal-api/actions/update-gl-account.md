@@ -1,6 +1,6 @@
 # ServiceTitan: Update GL Account
 
-
+Updates General Ledger account.
 
 ```
 PUT https://connect.mindcloud.co/v1/universal/servicetitan/latest/actions/update-gl-account
@@ -52,7 +52,51 @@ Arguments are sent as JSON body fields ([conventions](../arguments.md)).
 
 ## Response
 
-The response envelope is `{ "success": true, "data": [...], "meta": {} }`. The `data` schema for this action is dynamic; it mirrors what the native ServiceTitan API returns.
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "active": true,
+      "createdOn": "string",
+      "defaultAccountType": {},
+      "description": "string",
+      "externalId": {},
+      "id": 1,
+      "isIntacctBankAccount": true,
+      "isIntacctGlGroup": true,
+      "isIntacctGroup": true,
+      "modifiedOn": "string",
+      "name": "Ava Chen",
+      "number": "string",
+      "source": "string",
+      "subtype": "string",
+      "type": "string"
+    }
+  ],
+  "meta": {}
+}
+```
+
+### Response fields
+
+| Key | Type | Description |
+| --- | --- | --- |
+| `active` | boolean |  |
+| `createdOn` | string |  |
+| `defaultAccountType` | object |  |
+| `description` | string |  |
+| `externalId` | object |  |
+| `id` | number |  |
+| `isIntacctBankAccount` | boolean |  |
+| `isIntacctGlGroup` | boolean |  |
+| `isIntacctGroup` | boolean |  |
+| `modifiedOn` | string |  |
+| `name` | string |  |
+| `number` | string |  |
+| `source` | string |  |
+| `subtype` | string |  |
+| `type` | string |  |
 
 ## Native endpoint
 

@@ -4,7 +4,7 @@ ServiceTitan is a cloud-based software platform for home and commercial service 
 
 - **Interactive docs:** https://mindcloud.co/docs/universal/rest/servicetitan/latest
 - **Category:** Support / Field Service
-- **Actions:** 146
+- **Actions:** 147
 - **OpenAPI specification:** [openapi.json](openapi.json)
 - **Vendor API docs:** https://developer.servicetitan.io/api-details/#api=tenant-crm-v2
 
@@ -21,7 +21,7 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/servicetitan/latest/actio
   -H "Authorization: Bearer $MINDCLOUD_API_KEY"
 ```
 
-## Actions (146)
+## Actions (147)
 
 ### Access Tokens
 
@@ -33,13 +33,14 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/servicetitan/latest/actio
 
 | Action | Method | Description |
 | --- | --- | --- |
-| [Create GL Account](actions/create-gl-account.md) | POST |  |
+| [Create GL Account](actions/create-gl-account.md) | POST | Creates a new General Ledger account |
 | [Create Payment](actions/create-payment.md) | POST | Creates a new payment in ServiceTitan. |
-| [Get GL Account Types](actions/get-gl-account-types.md) | GET |  |
-| [Get GL Accounts](actions/get-gl-accounts.md) | GET |  |
+| [Get GL Account Types](actions/get-gl-account-types.md) | GET | Retrieves General Ledger account types that match the given criteria |
+| [Get GL Accounts](actions/get-gl-accounts.md) | GET | Retrieves General Ledger accounts that match the given criteria |
 | [Get Payment Types](actions/get-payment-types.md) | GET |  |
 | [Get Payments](actions/get-payments.md) | GET | Gets a paginated list of payments |
-| [Update GL Account](actions/update-gl-account.md) | PUT |  |
+| [Get Well-Known GL Accounts](actions/get-well-known-gl-accounts.md) | GET | Retrieves the tenant's well-known General Ledger accounts (CreditCardPayable, UncategorizedExpense), resolved by the authoritative… |
+| [Update GL Account](actions/update-gl-account.md) | PUT | Updates General Ledger account. |
 | [Update Payment](actions/update-payment.md) | PUT | Updates an existing payment in ServiceTitan. |
 | [Update Payment Status](actions/update-payment-status.md) | PUT | Updates a payment status in ServiceTitan. |
 | [Writeback Invoice as Exported](actions/writeback-invoice-as-exported.md) | PUT |  |

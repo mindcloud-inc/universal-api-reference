@@ -19,6 +19,7 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/microsoftDynamics365BC/la
 ## Microsoft Dynamics 365 BC actions that support pagination
 
 - [Create Credit Memo Itens ODataV4](actions/create-credit-memo-itens-o-data-v4.md)
+- [Create Invoice Items Document No ODataV4](actions/create-invoice-items-document-no-o-data-v4.md)
 - [Create Sales Invoice Itens ODataV4](actions/create-sales-invoice-itens-o-data-v4.md)
 - [Get Aged Transactions](actions/get-aged-transactions.md)
 - [Get Inventory By Location SSI](actions/get-inventory-by-location-ssi.md)
@@ -36,6 +37,7 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/microsoftDynamics365BC/la
 - [List Detailed Customer Ledger Entries ODataV4](actions/list-detailed-customer-ledger-entries-o-data-v4.md)
 - [List Employees ODataV4](actions/list-employees-o-data-v4.md)
 - [List General Journal ODataV4](actions/list-general-journal-o-data-v4.md)
+- [List Invoice Items Document No ODataV4](actions/list-invoice-items-document-no-o-data-v4.md)
 - [List Items](actions/list-items.md)
 - [List Journal Lines Payments ODataV4](actions/list-journal-lines-payments-o-data-v4.md)
 - [List Payments Terms](actions/list-payments-terms.md)

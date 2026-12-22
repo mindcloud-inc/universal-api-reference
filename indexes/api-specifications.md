@@ -906,7 +906,7 @@ Machine-readable API descriptions for 3245 apps. Universal API specifications ar
 | [Explorium](../apis/e/exploriumAPI) | [OpenAPI 3.1](../apis/e/exploriumAPI/universal-api/openapi.json) |  |
 | [ExpoFP](../apis/e/expoFP) | [OpenAPI 3.1](../apis/e/expoFP/universal-api/openapi.json) |  |
 | [Extensiv Order Manager](../apis/e/extensiv) | [OpenAPI 3.1](../apis/e/extensiv/universal-api/openapi.json) |  |
-| [Extensiv 3PL Warehouse](../apis/e/extensiv3PLWarehouse) |  | [Provider OpenAPI](https://developer.3plcentral.com/api/collections/8399762/SVn3tFsv?segregateAuth=true&versionTag=latest) |
+| [Extensiv 3PL Warehouse](../apis/e/extensiv3PLWarehouse) | [OpenAPI 3.1](../apis/e/extensiv3PLWarehouse/universal-api/openapi.json) | [Provider OpenAPI](https://developer.3plcentral.com/api/collections/8399762/SVn3tFsv?segregateAuth=true&versionTag=latest) |
 | [Extracta.ai](../apis/e/extractaai) | [OpenAPI 3.1](../apis/e/extractaai/universal-api/openapi.json) |  |
 | [Extract Monster](../apis/e/extractMonster) | [OpenAPI 3.1](../apis/e/extractMonster/universal-api/openapi.json) | [Provider OpenAPI](https://api.extract.monster/openapi.json) |
 | [Extruct AI](../apis/e/extructAI) | [OpenAPI 3.1](../apis/e/extructAI/universal-api/openapi.json) |  |
