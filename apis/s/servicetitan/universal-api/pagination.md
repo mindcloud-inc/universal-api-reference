@@ -77,6 +77,7 @@ curl -X POST "https://connect.mindcloud.co/v2/universal/apps/servicetitan/action
 - [List Deposits](actions/list-deposits.md)
 - [List Dynamic Set Values](actions/list-dynamic-set-values.md)
 - [List Gross Pay Items](actions/list-gross-pay-items.md)
+- [List Location Contacts](actions/list-location-contacts.md)
 - [List Memberships](actions/list-memberships.md)
 - [List Payroll](actions/list-payroll.md)
 - [List Payroll by Employee ID](actions/list-payroll-by-employee-id.md)

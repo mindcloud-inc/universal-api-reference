@@ -4,7 +4,7 @@ ServiceTitan is a cloud-based software platform for home and commercial service 
 
 - **Interactive docs:** https://mindcloud.co/docs/universal/rest/servicetitan/latest
 - **Category:** Support / Field Service
-- **Actions:** 147
+- **Actions:** 152
 - **OpenAPI specification:** [openapi.json](openapi.json)
 - **Vendor API docs:** https://developer.servicetitan.io/api-details/#api=tenant-crm-v2
 
@@ -26,7 +26,7 @@ curl -X POST "https://connect.mindcloud.co/v2/universal/apps/servicetitan/action
 }'
 ```
 
-## Actions (147)
+## Actions (152)
 
 ### Access Tokens
 
@@ -96,6 +96,12 @@ curl -X POST "https://connect.mindcloud.co/v2/universal/apps/servicetitan/action
 | Action | Operation | Description |
 | --- | --- | --- |
 | [Create Customer Contact](actions/create-customer-contact.md) | create | Creates a new customer contact in ServiceTitan. |
+
+### Customer Contact
+
+| Action | Operation | Description |
+| --- | --- | --- |
+| [Update Customer Contact](actions/update-customer-contact.md) | update |  |
 
 ### Customers
 
@@ -247,10 +253,19 @@ curl -X POST "https://connect.mindcloud.co/v2/universal/apps/servicetitan/action
 | [Get Location By Id](actions/get-location-by-id.md) | read | Retrieves a location from ServiceTitan by ID. |
 | [Get Locations](actions/get-locations.md) | read |  |
 
+### Location Contact
+
+| Action | Operation | Description |
+| --- | --- | --- |
+| [Create Location Contact](actions/create-location-contact.md) | create |  |
+| [List Location Contacts](actions/list-location-contacts.md) | read |  |
+| [Update Location Contact](actions/update-location-contact.md) | update |  |
+
 ### Locations
 
 | Action | Operation | Description |
 | --- | --- | --- |
+| [Update Location](actions/update-location.md) | update |  |
 | [Update Location Tags](actions/update-location-tags.md) | update |  |
 
 ### Marketing

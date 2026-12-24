@@ -17,8 +17,8 @@
 | `Type` | body | `string` | no | — |
 | `No` | body | `string` | no | — |
 | `Description` | body | `string` | no | — |
-| `Quantity` | body | `string` | no | — |
-| `Direct_Unit_Cost` | body | `string` | no | — |
+| `Quantity` | body | `number` | no | — |
+| `Direct_Unit_Cost` | body | `number` | no | — |
 | `Shortcut_Dimension_1_Code` | body | `string` | no | — |
 | `Shortcut_Dimension_2_Code` | body | `string` | no | — |
 | `ShortcutDimCode3` | body | `string` | no | — |

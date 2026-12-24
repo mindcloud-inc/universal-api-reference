@@ -1,6 +1,6 @@
 # ServiceTitan: Native API Reference
 
-A consolidated summary of ServiceTitan's API configuration and 147 documented operations, with links to official documentation.
+A consolidated summary of ServiceTitan's API configuration and 152 documented operations, with links to official documentation.
 
 - **Official docs:** https://developer.servicetitan.io/api-details/#api=tenant-crm-v2
 - **API base URL:** `https://{baseUrl}/`
@@ -45,7 +45,7 @@ The next-page cursor is read from `continueFrom`. The current page number is rea
 
 Use `pageSize` in the query string to set the page size (default 50; accepted range 1–1000). Use `page` in the query string to choose the page; numbering starts at 1.
 
-## Endpoints (147 documented)
+## Endpoints (152 documented)
 
 | Operation | Method & path | Vendor docs |
 | --- | --- | --- |
@@ -61,6 +61,7 @@ Use `pageSize` in the query string to set the page size (default 50; accepted ra
 | [Create Job](actions/create-job.md) | `POST jpm/v2/tenant/{{credentials.tenant}}/jobs` |  |
 | [Create Job Note](actions/create-job-note.md) | `POST jpm/v2/tenant/{{credentials.tenant}}/jobs/:id/notes` | [docs](https://developer.servicetitan.io/api-details/#api=tenant-jpm-v2&operation=Projects_CreateNote) |
 | [Create Location](actions/create-location.md) | `POST crm/v2/tenant/{{credentials.tenant}}/locations` |  |
+| [Create Location Contact](actions/create-location-contact.md) | `POST crm/v2/tenant/{{credentials.tenant}}/locations/:id/contacts` | [docs](https://developer.servicetitan.io/api-details/#api=tenant-crm-v2&operation=Locations_CreateContact) |
 | [Create Payment](actions/create-payment.md) | `POST accounting/v2/tenant/{{credentials.tenant}}/payments` |  |
 | [Create Payroll Adjustment](actions/create-payroll-adjustment.md) | `POST payroll/v2/tenant/{{credentials.tenant}}/payroll-adjustments` | [docs](https://developer.servicetitan.io/docs/apis/tenant-payroll-v2/endpoints/PayrollAdjustments_Create) |
 | [Create Project](actions/create-project.md) | `POST jpm/v2/tenant/{{credentials.tenant}}/projects` | [docs](https://developer.servicetitan.io/apis/) |
@@ -157,6 +158,7 @@ Use `pageSize` in the query string to set the page size (default 50; accepted ra
 | [List Dynamic Set Values](actions/list-dynamic-set-values.md) | `GET reporting/v2/tenant/{{credentials.tenant}}/dynamic-value-sets/:dynamicSetId` | [docs](https://developer.servicetitan.io/docs/apis/tenant-reporting-v2/endpoints/DynamicValueSets_GetDynamicSet) |
 | [List Gross Pay Items](actions/list-gross-pay-items.md) | `GET payroll/v2/tenant/{{credentials.tenant}}/gross-pay-items` | [docs](https://developer.servicetitan.io/docs/apis/tenant-payroll-v2/endpoints/GrossPayItems_GetList) |
 | [List Inventory Adjustments](actions/list-inventory-adjustments.md) | `GET inventory/v2/tenant/{{credentials.tenant}}/adjustments` | [docs](https://developer.servicetitan.io/api-details/#api=tenant-inventory-v2&operation=Adjustments_GetList) |
+| [List Location Contacts](actions/list-location-contacts.md) | `GET crm/v2/tenant/{{credentials.tenant}}/locations/:locationId/contacts` | [docs](https://developer.servicetitan.io/api-details/#api=tenant-crm-v2&operation=Locations_GetContactList) |
 | [List Memberships](actions/list-memberships.md) | `GET memberships/v2/tenant/{{credentials.tenant}}/memberships` | [docs](https://developer.servicetitan.io/api-details/#api=tenant-memberships-v2&operation=CustomerMemberships_GetList) |
 | [List Non-Job Payroll Timesheets](actions/list-non-job-payroll-timesheets.md) | `GET payroll/v2/tenant/{{credentials.tenant}}/non-job-timesheets` | [docs](https://developer.servicetitan.io/api-details/#api=tenant-payroll-v2&operation=Timesheets_GetNonJobTimesheets) |
 | [List Payroll](actions/list-payroll.md) | `GET payroll/v2/tenant/{{credentials.tenant}}/payrolls` | [docs](https://developer.servicetitan.io/api-details/#api=tenant-payroll-v2&operation=Payrolls_GetList) |
@@ -178,6 +180,7 @@ Use `pageSize` in the query string to set the page size (default 50; accepted ra
 | [Update AP Bill Custom Fields](actions/update-ap-bill-custom-fields.md) | `PATCH accounting/v2/tenant/{{credentials.tenant}}/ap-bills/custom-fields` | [docs](https://developer.servicetitan.io/docs/apis/tenant-accounting-v2/endpoints/ApBills_UpdateCustomFields) |
 | [Update Costumer](actions/update-costumer.md) | `PATCH crm/v2/tenant/{{credentials.tenant}}/customers/:customerId` |  |
 | [Update Customer](actions/update-customer.md) | `PATCH crm/v2/tenant/{{credentials.tenant}}/customers/:id` |  |
+| [Update Customer Contact](actions/update-customer-contact.md) | `PATCH crm/v2/tenant/{{credentials.tenant}}/customers/:id/contacts/:contactId` | [docs](https://developer.servicetitan.io/api-details/#api=tenant-crm-v2&operation=Customers_UpdateContact) |
 | [Update Customer Membership](actions/update-customer-membership.md) | `PATCH memberships/v2/tenant/{{credentials.tenant}}/memberships/:membershipId` | [docs](https://developer.servicetitan.io/api-details/#api=tenant-memberships-v2&operation=CustomerMemberships_Update) |
 | [Update Employee](actions/update-employee.md) | `PATCH settings/v2/tenant/{{credentials.tenant}}/employees/:id` | [docs](https://developer.servicetitan.io/api-details/#api=tenant-settings-v2&operation=Employees_GetList) |
 | [Update Employee Payroll Settings](actions/update-employee-payroll-settings.md) | `PUT payroll/v2/tenant/{{credentials.tenant}}/employees/:employee/payroll-settings` | [docs](https://developer.servicetitan.io/docs/apis/tenant-payroll-v2/endpoints/PayrollSettings_UpdateEmployeePayrollSettings) |
@@ -186,6 +189,8 @@ Use `pageSize` in the query string to set the page size (default 50; accepted ra
 | [Update Invoice Items](actions/update-invoice-items.md) | `PATCH accounting/v2/tenant/{{credentials.tenant}}/invoices/:invoiceId/items` | [docs](https://developer.servicetitan.io/docs/apis/tenant-accounting-v2/endpoints/Invoices_UpdateInvoiceItems) |
 | [Update Job](actions/update-job.md) | `PATCH jpm/v2/tenant/{{credentials.tenant}}/jobs/:jobId` | [docs](https://developer.servicetitan.io/docs/apis/tenant-jpm-v2/endpoints/Jobs_Update) |
 | [Update Journal Entry Sync Status](actions/update-journal-entry-sync-status.md) | `PATCH accounting/v2/tenant/{{credentials.tenant}}/journal-entries/:id/sync` | [docs](https://developer.servicetitan.io/docs/apis/tenant-accounting-v2/endpoints/JournalEntries_SyncUpdate) |
+| [Update Location](actions/update-location.md) | `PATCH crm/v2/tenant/{{credentials.tenant}}/locations/:id` | [docs](https://developer.servicetitan.io/docs/apis/tenant-crm/endpoints/Locations_Update) |
+| [Update Location Contact](actions/update-location-contact.md) | `PATCH crm/v2/tenant/{{credentials.tenant}}/locations/:id/contacts/:contactId` | [docs](https://developer.servicetitan.io/api-details/#api=tenant-crm-v2&operation=Locations_UpdateContact) |
 | [Update Location Tags](actions/update-location-tags.md) | `PATCH crm/v2/tenant/{{credentials.tenant}}/locations/:id` |  |
 | [Update Payment](actions/update-payment.md) | `PATCH accounting/v2/tenant/{{credentials.tenant}}/payments/{{paymentId}}` |  |
 | [Update Payment Status](actions/update-payment-status.md) | `POST accounting/v2/tenant/{{credentials.tenant}}/payments/status` |  |

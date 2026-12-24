@@ -52,8 +52,8 @@ Arguments go in the `arguments` object of the JSON body ([conventions](../argume
 | `Type` | string | no |  |
 | `No` | string | no |  |
 | `Description` | string | no |  |
-| `Quantity` | string | no |  |
-| `Direct_Unit_Cost` | string | no |  |
+| `Quantity` | number | no |  |
+| `Direct_Unit_Cost` | number | no |  |
 | `Shortcut_Dimension_1_Code` | string | no |  |
 | `Shortcut_Dimension_2_Code` | string | no |  |
 | `ShortcutDimCode3` | string | no |  |

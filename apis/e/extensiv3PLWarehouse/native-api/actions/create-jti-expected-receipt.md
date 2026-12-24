@@ -18,8 +18,8 @@
 | `expectedDate` | body | `string` | yes |
 | `receiptAdviceNumber` | body | `string` | no |
 | `billOfLading` | body | `string` | no |
-| `carrier` | body | `string` | yes |
-| `scacCode` | body | `string` | yes |
+| `carrier` | body | `string` | no |
+| `scacCode` | body | `string` | no |
 | `trailerNumber` | body | `string` | no |
 | `warehouseTransactionSourceEnum` | body | `number` | yes |
 | `transactionEntryType` | body | `number` | yes |

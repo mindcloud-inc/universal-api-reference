@@ -21,8 +21,6 @@ curl -X POST "https://connect.mindcloud.co/v2/universal/apps/extensiv3PLWarehous
     "facilityIdentifier": {},
     "referenceNum": "string",
     "expectedDate": "string",
-    "carrier": "string",
-    "scacCode": "string",
     "warehouseTransactionSourceEnum": 1,
     "transactionEntryType": 1,
     "isReturn": true,
@@ -47,8 +45,6 @@ const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ext
       "facilityIdentifier": {},
       "referenceNum": "string",
       "expectedDate": "string",
-      "carrier": "string",
-      "scacCode": "string",
       "warehouseTransactionSourceEnum": 1,
       "transactionEntryType": 1,
       "isReturn": true,
@@ -73,8 +69,8 @@ Arguments go in the `arguments` object of the JSON body ([conventions](../argume
 | `expectedDate` | string | yes |  |
 | `receiptAdviceNumber` | string | no |  |
 | `billOfLading` | string | no |  |
-| `carrier` | string | yes |  |
-| `scacCode` | string | yes |  |
+| `carrier` | string | no |  |
+| `scacCode` | string | no |  |
 | `trailerNumber` | string | no |  |
 | `warehouseTransactionSourceEnum` | number | yes |  |
 | `transactionEntryType` | number | yes |  |

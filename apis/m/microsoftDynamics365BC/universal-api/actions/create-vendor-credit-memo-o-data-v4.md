@@ -51,14 +51,13 @@ Arguments go in the `arguments` object of the JSON body ([conventions](../argume
 | `Buy_from_Vendor_No` | string | no |  |
 | `Buy_from_Vendor_Name` | string | no |  |
 | `Pay_to_Name` | string | no |  |
-| `Vendor_Invoice_No` | string | no |  |
+| `Vendor_Cr_Memo_No` | string | no |  |
 | `Document_Date` | string | no |  |
 | `Posting_Date` | string | no |  |
 | `Shortcut_Dimension_1_Code` | string | no |  |
 | `Shortcut_Dimension_2_Code` | string | no |  |
 | `Location_Code` | string | no |  |
 | `DocAmount` | string | no |  |
-| `Vendor_Cr_Memo_No` | string | no |  |
 | `Applies_to_Doc_Type` | string | no |  |
 | `Applies_to_Doc_No` | string | no |  |
 | `No` | string | no |  |
@@ -407,5 +406,5 @@ Arguments go in the `arguments` object of the JSON body ([conventions](../argume
 
 ## Native endpoint
 
-Through the native Microsoft Dynamics 365 BC API, this operation is `POST https://api.businesscentral.dynamics.com/v2.0/{{credentials.tenantId}}/{{credentials.environment}}/ODataV4/Company(:company)/MincloudPurchaseInvoice` (base URL `https://api.businesscentral.dynamics.com/v2.0/{{credentials.tenantId}}/{{credentials.environment}}/api/`). The Universal API call above is translated to it by MindCloud, including authentication. See the [native action reference](../../native-api/actions/create-vendor-credit-memo-o-data-v4.md) for the provider-specific parameters and requirements.
+Through the native Microsoft Dynamics 365 BC API, this operation is `POST https://api.businesscentral.dynamics.com/v2.0/{{credentials.tenantId}}/{{credentials.environment}}/ODataV4/Company(:company)/MindcloudPurchaseCreditMemo` (base URL `https://api.businesscentral.dynamics.com/v2.0/{{credentials.tenantId}}/{{credentials.environment}}/api/`). The Universal API call above is translated to it by MindCloud, including authentication. See the [native action reference](../../native-api/actions/create-vendor-credit-memo-o-data-v4.md) for the provider-specific parameters and requirements.
 
