@@ -1,6 +1,6 @@
 # Sales & CRM apps
 
-167 apps in the Sales & CRM category, with MindCloud's generated Universal API reference and the vendor's native documentation where available.
+168 apps in the Sales & CRM category, with MindCloud's generated Universal API reference and the vendor's native documentation where available.
 
 - **AeroLeads** · [Universal API reference](../../apis/a/aeroLeads/universal-api) · [Native API reference](../../apis/a/aeroLeads/native-api) · [Native API docs](https://aeroleads.com/api)
 - **Agendor** · [Universal API reference](../../apis/a/agendor/universal-api) · [Native API reference](../../apis/a/agendor/native-api) · [Native API docs](https://api.agendor.com.br/docs/)
@@ -147,6 +147,7 @@
 - **Simplicate** · [Universal API reference](../../apis/s/simplicate/universal-api) · [Native API reference](../../apis/s/simplicate/native-api) · [Native API docs](https://developer.simplicate.com/docs/api/v2/getting_started/)
 - **snapADDY** · [Universal API reference](../../apis/s/snapADDY/universal-api) · [Native API reference](../../apis/s/snapADDY/native-api) · [Native API docs](https://developers.snapaddy.com)
 - **Socie** · [Universal API reference](../../apis/s/socie/universal-api) · [Native API reference](../../apis/s/socie/native-api) · [Native API docs](https://resources.socie.nl/docs/api/index.html)
+- **Spiro.ai** · [Universal API reference](../../apis/s/spiroai/universal-api) · [Native API reference](../../apis/s/spiroai/native-api) · [Native API docs](https://developers.spiro.ai/)
 - **Streak** · [Universal API reference](../../apis/s/streak/universal-api) · [Native API reference](../../apis/s/streak/native-api) · [Native API docs](https://streak.readme.io/reference)
 - **Swarm** · [Universal API reference](../../apis/s/swarm/universal-api) · [Native API reference](../../apis/s/swarm/native-api) · [Native API docs](https://docs.theswarm.com/docs/api-reference/introduction)
 - **SWELLEnterprise** · [Universal API reference](../../apis/s/sWELLEnterprise/universal-api) · [Native API reference](../../apis/s/sWELLEnterprise/native-api) · [Native API docs](https://dashboard.swellsystem.com/docs)

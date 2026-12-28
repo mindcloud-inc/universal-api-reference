@@ -1,6 +1,6 @@
 # API specifications
 
-Machine-readable API descriptions for 3245 apps. Universal API specifications are generated from the same action definitions as this reference; Native API links point to specifications published by each provider.
+Machine-readable API descriptions for 3246 apps. Universal API specifications are generated from the same action definitions as this reference; Native API links point to specifications published by each provider.
 
 | App | Universal API | Native API |
 | --- | --- | --- |
@@ -2558,6 +2558,7 @@ Machine-readable API descriptions for 3245 apps. Universal API specifications ar
 | [Specific](../apis/s/specific) | [OpenAPI 3.1](../apis/s/specific/universal-api/openapi.json) |  |
 | [Speech is Cheap](../apis/s/speechIsCheap) | [OpenAPI 3.1](../apis/s/speechIsCheap/universal-api/openapi.json) |  |
 | [Spike.sh](../apis/s/spikesh) | [OpenAPI 3.1](../apis/s/spikesh/universal-api/openapi.json) |  |
+| [Spiro.ai](../apis/s/spiroai) |  | [Provider OpenAPI](https://developers.spiro.ai/api/docs/v1/openapi.json) |
 | [Split CSV](../apis/s/splitCSV) | [OpenAPI 3.1](../apis/s/splitCSV/universal-api/openapi.json) |  |
 | [Splitwise](../apis/s/splitwise) | [OpenAPI 3.1](../apis/s/splitwise/universal-api/openapi.json) | [Provider OpenAPI](https://dev.splitwise.com/openapi.json) |
 | [Spoki](../apis/s/spoki) | [OpenAPI 3.1](../apis/s/spoki/universal-api/openapi.json) |  |

@@ -1,6 +1,6 @@
 # Native API documentation by app
 
-The official vendor API documentation for each of the 3245 apps in this repo. Each app name links to our normalized reference for it.
+The official vendor API documentation for each of the 3246 apps in this repo. Each app name links to our normalized reference for it.
 
 - [aamarPay](../apis/a/aamarPay/native-api) - https://aamarpay.readme.io/reference/overview
 - [Abbreviations](../apis/a/abbreviations/native-api) - https://www.abbreviations.com/abbr_api.php
@@ -2623,6 +2623,7 @@ The official vendor API documentation for each of the 3245 apps in this repo. Ea
 - [Specific](../apis/s/specific/native-api) - https://public-api.specific.app/docs/introduction/welcome
 - [Speech is Cheap](../apis/s/speechIsCheap/native-api) - https://docs.speechischeap.com/
 - [Spike.sh](../apis/s/spikesh/native-api) - https://docs.spike.sh/spike-api-docs
+- [Spiro.ai](../apis/s/spiroai/native-api) - https://developers.spiro.ai/
 - [Split CSV](../apis/s/splitCSV/native-api) - https://www.splitcsv.com/developers/core/
 - [Splitwise](../apis/s/splitwise/native-api) - https://dev.splitwise.com/
 - [Spoki](../apis/s/spoki/native-api) - https://documenter.getpostman.com/view/21611004/UzBqnPvF

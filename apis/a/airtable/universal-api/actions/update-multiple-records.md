@@ -22,7 +22,7 @@ curl -X POST "https://connect.mindcloud.co/v2/universal/apps/airtable/actions/up
     "records[]": [
       {}
     ],
-    "records[].fields": "[object Object]"
+    "records[].fields": "{\"Name\": \"Updated value\"}"
   }
 }'
 ```
@@ -40,7 +40,7 @@ const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/air
       "baseId": "string",
       "tableIdOrName": "Ava Chen",
       "records[]": [{}],
-      "records[].fields": "[object Object]"
+      "records[].fields": "{\"Name\": \"Updated value\"}"
     }
   })
 });
@@ -58,7 +58,7 @@ Arguments go in the `arguments` object of the JSON body ([conventions](../argume
 | `tableIdOrName` | list<string> | yes |  |
 | `records[]` | array<object> | yes | Airtable records array (max 10). Each item must include an id and a fields object. |
 | `records[].id` | string | no | Airtable record ID (rec...). Row number is not accepted. Example: `recXXXXXXXXXXXXXX (required for updates; get from List Records)`. |
-| `records[].fields` | object | yes | JSON object with field names as keys, e.g. {"name":"Updated"}. Example: `[object Object]`. |
+| `records[].fields` | object | yes | JSON object with field names as keys, e.g. {"name":"Updated"}. Example: `{"Name": "Updated value"}`. |
 
 ### Advanced
 
