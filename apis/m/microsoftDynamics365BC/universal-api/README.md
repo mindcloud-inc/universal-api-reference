@@ -4,7 +4,7 @@ Microsoft Dynamics 365 Business Central
 
 - **Interactive docs:** https://mindcloud.co/docs/universal/rest/microsoftDynamics365BC/latest
 - **Category:** Commerce / ERP
-- **Actions:** 95
+- **Actions:** 98
 - **OpenAPI specification:** [openapi.json](openapi.json)
 
 ## Quickstart
@@ -27,7 +27,7 @@ curl -X POST "https://connect.mindcloud.co/v2/universal/apps/microsoftDynamics36
 }'
 ```
 
-## Actions (95)
+## Actions (98)
 
 ### Addresses
 
@@ -115,6 +115,7 @@ curl -X POST "https://connect.mindcloud.co/v2/universal/apps/microsoftDynamics36
 | [Create Bank Deposit Lines ODataV4](actions/create-bank-deposit-lines-o-data-v4.md) | create |  |
 | [Create Bank Deposit ODataV4](actions/create-bank-deposit-o-data-v4.md) | create |  |
 | [Create Credit Memo Itens ODataV4](actions/create-credit-memo-itens-o-data-v4.md) | read |  |
+| [Create Dimension Lines](actions/create-dimension-lines.md) | read |  |
 | [Create General Journal ODataV4](actions/create-general-journal-o-data-v4.md) | create |  |
 | [Create Journal Line ODataV4](actions/create-journal-line-o-data-v4.md) | create |  |
 | [Create Sales Invoice Itens ODataV4](actions/create-sales-invoice-itens-o-data-v4.md) | read |  |
@@ -127,6 +128,7 @@ curl -X POST "https://connect.mindcloud.co/v2/universal/apps/microsoftDynamics36
 | [List Credit Memo ODataV4](actions/list-credit-memo-o-data-v4.md) | read |  |
 | [List Customer Ledger Entries ODataV4](actions/list-customer-ledger-entries-o-data-v4.md) | read |  |
 | [List Detailed Customer Ledger Entries ODataV4](actions/list-detailed-customer-ledger-entries-o-data-v4.md) | read |  |
+| [List Dimension Lines](actions/list-dimension-lines.md) | read |  |
 | [List General Journal ODataV4](actions/list-general-journal-o-data-v4.md) | read |  |
 | [List Journal Lines Payments ODataV4](actions/list-journal-lines-payments-o-data-v4.md) | read |  |
 | [List Payroll Journal ODataV4](actions/list-payroll-journal-o-data-v4.md) | read |  |
@@ -135,6 +137,7 @@ curl -X POST "https://connect.mindcloud.co/v2/universal/apps/microsoftDynamics36
 | [Patch Sales Invoice Itens ODataV4](actions/patch-sales-invoice-itens-o-data-v4.md) | read |  |
 | [Patch Sales Invoice ODataV4](actions/patch-sales-invoice-o-data-v4.md) | create |  |
 | [Update Customer Payment ODataV4](actions/update-customer-payment-o-data-v4.md) | create |  |
+| [Update Dimension Lines Invoice](actions/update-dimension-lines-invoice.md) | read |  |
 
 ### Purchase Order Lines
 

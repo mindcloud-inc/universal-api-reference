@@ -26,6 +26,7 @@ curl -X POST "https://connect.mindcloud.co/v2/universal/apps/microsoftDynamics36
 ## Microsoft Dynamics 365 BC actions that support pagination
 
 - [Create Credit Memo Itens ODataV4](actions/create-credit-memo-itens-o-data-v4.md)
+- [Create Dimension Lines](actions/create-dimension-lines.md)
 - [Create Invoice Items Document No ODataV4](actions/create-invoice-items-document-no-o-data-v4.md)
 - [Create Sales Invoice Itens ODataV4](actions/create-sales-invoice-itens-o-data-v4.md)
 - [Get Aged Transactions](actions/get-aged-transactions.md)
@@ -42,6 +43,7 @@ curl -X POST "https://connect.mindcloud.co/v2/universal/apps/microsoftDynamics36
 - [List Customers SSI](actions/list-customers-ssi.md)
 - [List Default Dimension by Vendor](actions/list-default-dimension-by-vendor.md)
 - [List Detailed Customer Ledger Entries ODataV4](actions/list-detailed-customer-ledger-entries-o-data-v4.md)
+- [List Dimension Lines](actions/list-dimension-lines.md)
 - [List Employees ODataV4](actions/list-employees-o-data-v4.md)
 - [List General Journal ODataV4](actions/list-general-journal-o-data-v4.md)
 - [List Invoice Items Document No ODataV4](actions/list-invoice-items-document-no-o-data-v4.md)
@@ -67,3 +69,4 @@ curl -X POST "https://connect.mindcloud.co/v2/universal/apps/microsoftDynamics36
 - [List Vendor Purchase Invoices ODataV4](actions/list-vendor-purchase-invoices-o-data-v4.md)
 - [List Vendors](actions/list-vendors.md)
 - [Patch Sales Invoice Itens ODataV4](actions/patch-sales-invoice-itens-o-data-v4.md)
+- [Update Dimension Lines Invoice](actions/update-dimension-lines-invoice.md)

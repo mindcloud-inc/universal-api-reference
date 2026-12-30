@@ -4,7 +4,7 @@ Viewpoint Vista through the MindCloud Universal API.
 
 - **Interactive docs:** https://mindcloud.co/docs/universal/rest/viewpointVista/latest
 - **Category:** Commerce / ERP
-- **Actions:** 90
+- **Actions:** 91
 - **OpenAPI specification:** [openapi.json](openapi.json)
 - **Vendor API docs:** https://direct-api.xchange.trimble.com/reference/setup
 
@@ -28,7 +28,7 @@ curl -X POST "https://connect.mindcloud.co/v2/universal/apps/viewpointVista/acti
 }'
 ```
 
-## Actions (90)
+## Actions (91)
 
 ### Accounts Payable
 
@@ -176,6 +176,7 @@ curl -X POST "https://connect.mindcloud.co/v2/universal/apps/viewpointVista/acti
 
 | Action | Operation | Description |
 | --- | --- | --- |
+| [Add AR Adjustment](actions/add-ar-adjustment.md) | create |  |
 | [Add Change Order Batch](actions/add-change-order-batch.md) | create |  |
 | [Add Change Order Batch Entry](actions/add-change-order-batch-entry.md) | create |  |
 | [Add Receipt Batch](actions/add-receipt-batch.md) | create |  |

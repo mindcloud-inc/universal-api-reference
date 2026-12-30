@@ -4,7 +4,7 @@ An intuitive Cloud ERP system to power your whole business.
 
 - **Interactive docs:** https://mindcloud.co/docs/universal/rest/acumatica/latest
 - **Category:** Commerce / ERP
-- **Actions:** 71
+- **Actions:** 72
 - **OpenAPI specification:** [openapi.json](openapi.json)
 - **Vendor website:** https://www.acumatica.com/
 - **Vendor API docs:** https://help.acumatica.com/Help?ScreenId=ShowWiki&pageid=91dda8ed-5e92-48a5-a176-9a255506d0d6
@@ -29,7 +29,7 @@ curl -X POST "https://connect.mindcloud.co/v2/universal/apps/acumatica/actions/g
 }'
 ```
 
-## Actions (71)
+## Actions (72)
 
 ### Bill
 
@@ -105,6 +105,12 @@ curl -X POST "https://connect.mindcloud.co/v2/universal/apps/acumatica/actions/g
 | Action | Operation | Description |
 | --- | --- | --- |
 | [List Leads](actions/list-leads.md) | read |  |
+
+### Leads
+
+| Action | Operation | Description |
+| --- | --- | --- |
+| [Create Lead](actions/create-lead.md) | create |  |
 
 ### Opportunity
 

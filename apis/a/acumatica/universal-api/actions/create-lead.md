@@ -1,0 +1,258 @@
+# Acumatica: Create Lead
+
+
+
+```
+POST https://connect.mindcloud.co/v2/universal/apps/acumatica/actions/create-lead/run
+```
+
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Acumatica `connectionId` in the JSON body ([setup](../authentication.md)).
+
+## Example request
+
+```bash
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/acumatica/actions/create-lead/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/acumatica/actions/create-lead/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
+});
+
+const { success, data } = await response.json();
+```
+
+## Inputs
+
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
+
+| Key | Type | Required | Description |
+| --- | --- | --- | --- |
+| `firstName` | object | no |  |
+| `firstName.value` | string | no |  |
+| `lastName` | object | no |  |
+| `lastName.value` | string | no |  |
+| `email` | object | no |  |
+| `email.value` | string | no | Example: `user@example.com`. |
+
+## Response
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "active": {
+        "value": true
+      },
+      "businessAccount": {},
+      "companyName": {},
+      "contactMethod": {
+        "value": "string"
+      },
+      "convertedBy": {},
+      "custom": {},
+      "description": {},
+      "doNotCall": {
+        "value": true
+      },
+      "doNotEmail": {
+        "value": true
+      },
+      "doNotFax": {
+        "value": true
+      },
+      "doNotMail": {
+        "value": true
+      },
+      "duplicate": {
+        "value": "string"
+      },
+      "duplicateFound": {
+        "value": true
+      },
+      "email": {
+        "value": "ava@example.com"
+      },
+      "fax": {},
+      "faxType": {
+        "value": "string"
+      },
+      "firstName": {
+        "value": "Ava"
+      },
+      "id": "string",
+      "jobTitle": {},
+      "languageOrLocale": {},
+      "lastIncomingActivity": {},
+      "lastModifiedDateTime": {
+        "value": "2026-05-07T12:00:00.000Z"
+      },
+      "lastName": {
+        "value": "Chen"
+      },
+      "lastOutgoingActivity": {},
+      "leadClass": {
+        "value": "string"
+      },
+      "leadDisplayName": {
+        "value": "Ava Chen"
+      },
+      "leadID": {
+        "value": 1
+      },
+      "Links": {
+        "files:put": "https://example.com",
+        "self": "https://example.com"
+      },
+      "noMarketing": {
+        "value": true
+      },
+      "noMassMail": {
+        "value": true
+      },
+      "noteID": {
+        "value": "string"
+      },
+      "owner": {
+        "value": "string"
+      },
+      "ownerEmployeeName": {
+        "value": "Ava Chen"
+      },
+      "parentAccount": {},
+      "phone1": {},
+      "phone1Type": {
+        "value": "string"
+      },
+      "phone2": {},
+      "phone2Type": {
+        "value": "string"
+      },
+      "phone3": {},
+      "phone3Type": {
+        "value": "string"
+      },
+      "qualificationDate": {},
+      "reason": {
+        "value": "string"
+      },
+      "refContactID": {},
+      "rowNumber": 1,
+      "source": {},
+      "sourceCampaign": {},
+      "status": {
+        "value": "string"
+      },
+      "title": {},
+      "webSite": {},
+      "workgroup": {},
+      "workgroupDescription": {}
+    }
+  ],
+  "meta": {}
+}
+```
+
+### Response fields
+
+| Key | Type | Description |
+| --- | --- | --- |
+| `active` | object |  |
+| `active.value` | boolean |  |
+| `businessAccount` | object |  |
+| `companyName` | object |  |
+| `contactMethod` | object |  |
+| `contactMethod.value` | string |  |
+| `convertedBy` | object |  |
+| `custom` | object |  |
+| `description` | object |  |
+| `doNotCall` | object |  |
+| `doNotCall.value` | boolean |  |
+| `doNotEmail` | object |  |
+| `doNotEmail.value` | boolean |  |
+| `doNotFax` | object |  |
+| `doNotFax.value` | boolean |  |
+| `doNotMail` | object |  |
+| `doNotMail.value` | boolean |  |
+| `duplicate` | object |  |
+| `duplicate.value` | string |  |
+| `duplicateFound` | object |  |
+| `duplicateFound.value` | boolean |  |
+| `email` | object |  |
+| `email.value` | string |  |
+| `fax` | object |  |
+| `faxType` | object |  |
+| `faxType.value` | string |  |
+| `firstName` | object |  |
+| `firstName.value` | string |  |
+| `id` | string |  |
+| `jobTitle` | object |  |
+| `languageOrLocale` | object |  |
+| `lastIncomingActivity` | object |  |
+| `lastModifiedDateTime` | object |  |
+| `lastModifiedDateTime.value` | date |  |
+| `lastName` | object |  |
+| `lastName.value` | string |  |
+| `lastOutgoingActivity` | object |  |
+| `leadClass` | object |  |
+| `leadClass.value` | string |  |
+| `leadDisplayName` | object |  |
+| `leadDisplayName.value` | string |  |
+| `leadID` | object |  |
+| `leadID.value` | number |  |
+| `Links` | object |  |
+| `Links.files:put` | string |  |
+| `Links.self` | string |  |
+| `noMarketing` | object |  |
+| `noMarketing.value` | boolean |  |
+| `noMassMail` | object |  |
+| `noMassMail.value` | boolean |  |
+| `noteID` | object |  |
+| `noteID.value` | string |  |
+| `owner` | object |  |
+| `owner.value` | string |  |
+| `ownerEmployeeName` | object |  |
+| `ownerEmployeeName.value` | string |  |
+| `parentAccount` | object |  |
+| `phone1` | object |  |
+| `phone1Type` | object |  |
+| `phone1Type.value` | string |  |
+| `phone2` | object |  |
+| `phone2Type` | object |  |
+| `phone2Type.value` | string |  |
+| `phone3` | object |  |
+| `phone3Type` | object |  |
+| `phone3Type.value` | string |  |
+| `qualificationDate` | object |  |
+| `reason` | object |  |
+| `reason.value` | string |  |
+| `refContactID` | object |  |
+| `rowNumber` | number |  |
+| `source` | object |  |
+| `sourceCampaign` | object |  |
+| `status` | object |  |
+| `status.value` | string |  |
+| `title` | object |  |
+| `webSite` | object |  |
+| `workgroup` | object |  |
+| `workgroupDescription` | object |  |
+
+## Native endpoint
+
+Through the native Acumatica API, this operation is `PUT /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/Lead` (base URL `{{credentials.uRL}}`). The Universal API call above is translated to it by MindCloud, including authentication. See the [native action reference](../../native-api/actions/create-lead.md) for the provider-specific parameters and requirements.
+

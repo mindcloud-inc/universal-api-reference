@@ -1,6 +1,6 @@
 # Acumatica: Native API Reference
 
-A consolidated summary of Acumatica's API configuration and 71 documented operations, with links to official documentation.
+A consolidated summary of Acumatica's API configuration and 72 documented operations, with links to official documentation.
 
 - **Official docs:** https://help.acumatica.com/Help?ScreenId=ShowWiki&pageid=91dda8ed-5e92-48a5-a176-9a255506d0d6
 - **API base URL:** `{uRL}`
@@ -35,7 +35,7 @@ Shared headers:
 
 Use `$top` in the query string to set the page size (default 25; accepted range 1–5000). Use `$skip` in the query string as the record offset.
 
-## Endpoints (71 documented)
+## Endpoints (72 documented)
 
 | Operation | Method & path | Vendor docs |
 | --- | --- | --- |
@@ -44,6 +44,7 @@ Use `$top` in the query string to set the page size (default 25; accepted range 
 | [Confirm Shipment](actions/confirm-shipment.md) | `POST /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/Shipment/ConfirmShipment` | [docs](https://help.acumatica.com/Wiki/ShowWiki.aspx?PageID=91dda8ed-5e92-48a5-a176-9a255506d0d6&wikiname=HelpRoot_Dev_Integration) |
 | [Correct Shipment](actions/correct-shipment.md) | `POST /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/Shipment/CorrectShipment` | [docs](https://help.acumatica.com/Wiki/ShowWiki.aspx?PageID=91dda8ed-5e92-48a5-a176-9a255506d0d6&wikiname=HelpRoot_Dev_Integration) |
 | [Create Employee](actions/create-employee.md) | `PUT /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/Employee` | [docs](https://beacon.acumatica.com/r/Integration-Development-Guide/REST-API-Examples/Employee/Create-an-Employee) |
+| [Create Lead](actions/create-lead.md) | `PUT /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/Lead` | [docs](https://beacon.acumatica.com/r/Integration-Development-Guide/REST-API-Examples/Lead/Create-a-Lead) |
 | [Create or Update Contact](actions/create-or-update-contact.md) | `PUT /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/Contact` | [docs](https://help.acumatica.com/Wiki/ShowWiki.aspx?PageID=91dda8ed-5e92-48a5-a176-9a255506d0d6&wikiname=HelpRoot_Dev_Integration) |
 | [Create or Update Customer](actions/create-or-update-customer.md) | `PUT /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/Customer` | [docs](https://help.acumatica.com/Wiki/ShowWiki.aspx?PageID=91dda8ed-5e92-48a5-a176-9a255506d0d6&wikiname=HelpRoot_Dev_Integration) |
 | [Create or Update Opportunity](actions/create-or-update-opportunity.md) | `PUT /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/Opportunity` | [docs](https://help.acumatica.com/Wiki/ShowWiki.aspx?PageID=91dda8ed-5e92-48a5-a176-9a255506d0d6&wikiname=HelpRoot_Dev_Integration) |

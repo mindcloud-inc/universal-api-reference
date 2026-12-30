@@ -1,6 +1,6 @@
 # Microsoft Dynamics 365 BC: Native API Reference
 
-A consolidated summary of Microsoft Dynamics 365 BC's API configuration and 95 documented operations.
+A consolidated summary of Microsoft Dynamics 365 BC's API configuration and 98 documented operations.
 
 - **REST base URL:** `https://api.businesscentral.dynamics.com/v2.0/{tenantId}/{environment}/api/`
 - **REST (Copy) base URL:** `https://api.businesscentral.dynamics.com/v2.0/{tenantId}/{environment}/api/ssi/aapi/`
@@ -59,7 +59,7 @@ Response data is read from `value`.
 - **REST:** Use `$top` in the query string to set the page size (default 100; accepted range 1–20000). Use `$skip` in the query string to choose the result range.
 - **REST (Copy):** Use `$top` in the query string to set the page size (default 100; accepted range 1–20000). Use `$skip` in the query string as the record offset.
 
-## Endpoints (95 documented)
+## Endpoints (98 documented)
 
 | Operation | API | Method & path | Vendor docs |
 | --- | --- | --- | --- |
@@ -72,6 +72,7 @@ Response data is read from `value`.
 | [Create Customer](actions/create-customer.md) | REST | `POST v2.0/companies(:company_id)/customers` | [docs](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/api-reference/v2.0/api/dynamics_customer_create) |
 | [Create Customer ODataV4 - With Address 2](actions/create-customer-o-data-v4-with-address2.md) | REST | `POST https://api.businesscentral.dynamics.com/v2.0/{{credentials.tenantId}}/{{credentials.environment}}/ODataV4/Company(:companyId)/MindcloudCustomerCard` | [docs](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/api-reference/v2.0/api/dynamics_customer_update) |
 | [Create Customer SSI](actions/create-customer-ssi.md) | REST (Copy) | `POST v2.0/companies(:company_id)/customersSSI` | [docs](https://anotepad.com/notes/nih23qmd) |
+| [Create Dimension Lines](actions/create-dimension-lines.md) | REST | `POST https://api.businesscentral.dynamics.com/v2.0/{{credentials.tenantId}}/{{credentials.environment}}/api/v2.0/companies(:companyId)/salesInvoices(:invoiceId)/dimensionSetLines` |  |
 | [Create General Journal ODataV4](actions/create-general-journal-o-data-v4.md) | REST | `POST https://api.businesscentral.dynamics.com/v2.0/{{credentials.tenantId}}/{{credentials.environment}}/ODataV4/Company(:company)/MindcloudGeneralJournal` |  |
 | [Create Invoice Items Document No ODataV4](actions/create-invoice-items-document-no-o-data-v4.md) | REST | `POST https://api.businesscentral.dynamics.com/v2.0/{{credentials.tenantId}}/{{credentials.environment}}/ODataV4/Company(:company)/MindcloudItemCard` |  |
 | [Create Journal Line ODataV4](actions/create-journal-line-o-data-v4.md) | REST | `POST https://api.businesscentral.dynamics.com/v2.0/{{credentials.tenantId}}/{{credentials.environment}}/ODataV4/Company(:company)/Cash_Receipt_Journals_Excel` |  |
@@ -112,6 +113,7 @@ Response data is read from `value`.
 | [List Customers SSI](actions/list-customers-ssi.md) | REST (Copy) | `GET v2.0/companies({{companyId}})/CustomersSSI` | [docs](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/api-reference/v2.0/api/dynamics_customer_get) |
 | [List Default Dimension by Vendor](actions/list-default-dimension-by-vendor.md) | REST | `GET https://api.businesscentral.dynamics.com/v2.0/{{credentials.tenantId}}/{{credentials.environment}}/api/v2.0/companies(:company)/vendors(:vendorId)/defaultDimensions` |  |
 | [List Detailed Customer Ledger Entries ODataV4](actions/list-detailed-customer-ledger-entries-o-data-v4.md) | REST | `GET https://api.businesscentral.dynamics.com/v2.0/{{credentials.tenantId}}/{{credentials.environment}}/ODataV4/Company(:company)/MindCloudDetailedCustomerLedgerEntries` |  |
+| [List Dimension Lines](actions/list-dimension-lines.md) | REST | `GET https://api.businesscentral.dynamics.com/v2.0/{{credentials.tenantId}}/{{credentials.environment}}/api/v2.0/companies(:companyId)/salesInvoices(:invoiceId)/dimensionSetLines` |  |
 | [List Employees ODataV4](actions/list-employees-o-data-v4.md) | REST | `GET https://api.businesscentral.dynamics.com/v2.0/{{credentials.tenantId}}/{{credentials.environment}}/ODataV4/Company(:companyId)/GravityResources` | [docs](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/api-reference/v2.0/api/dynamics_customer_get) |
 | [List General Journal ODataV4](actions/list-general-journal-o-data-v4.md) | REST | `GET https://api.businesscentral.dynamics.com/v2.0/{{credentials.tenantId}}/{{credentials.environment}}/ODataV4/Company(:company)/MindcloudGeneralJournal` |  |
 | [List Invoice Items Document No ODataV4](actions/list-invoice-items-document-no-o-data-v4.md) | REST | `GET https://api.businesscentral.dynamics.com/v2.0/{{credentials.tenantId}}/{{credentials.environment}}/ODataV4/Company(:company)/MindcloudItemCard` |  |
@@ -149,6 +151,7 @@ Response data is read from `value`.
 | [Update Costumer SSI](actions/update-costumer-ssi.md) | REST (Copy) | `PATCH v2.0/companies(:companyId)/customersSSI(:customerId)` | [docs](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/api-reference/v2.0/api/dynamics_customer_update) |
 | [Update Customer Payment ODataV4](actions/update-customer-payment-o-data-v4.md) | REST | `PATCH https://api.businesscentral.dynamics.com/v2.0/{{credentials.tenantId}}/{{credentials.environment}}/ODataV4/Company(:company)/Cash_Receipt_Journals_Excel(Journal_Template_Name=':journalTemplateName',Journal_Batch_Name=':journalBatchName',Line_No=:lineNo)` |  |
 | [Update Dimension](actions/update-dimension.md) | REST | `PATCH v2.0/companies({{companyId}})/dimensionValues({{dimensionId}})` | [docs](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/api-reference/v2.0/api/dynamics_customer_get) |
+| [Update Dimension Lines Invoice](actions/update-dimension-lines-invoice.md) | REST | `PATCH https://api.businesscentral.dynamics.com/v2.0/{{credentials.tenantId}}/{{credentials.environment}}/api/v2.0/companies(:companyId)/salesInvoices(:invoiceId)/dimensionSetLines(:dimensionSetLineId)` |  |
 | [Update Project](actions/update-project.md) | REST | `PATCH v2.0/companies({{companyId}})/projects(:projectId)` |  |
 | [Update Sales Invoices](actions/update-sales-invoices.md) | REST | `PATCH v2.0/companies(:companyId)/salesInvoices(:salesInvoiceId)` |  |
 | [Update Sales Order](actions/update-sales-order.md) | REST | `PATCH v2.0/companies(:companyId)/salesOrders(:salesOrderId)` | [docs](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/api-reference/v2.0/api/dynamics_salesorder_update) |
