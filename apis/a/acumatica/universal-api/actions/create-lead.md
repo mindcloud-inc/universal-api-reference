@@ -48,6 +48,52 @@ Arguments go in the `arguments` object of the JSON body ([conventions](../argume
 | `lastName.value` | string | no |  |
 | `email` | object | no |  |
 | `email.value` | string | no | Example: `user@example.com`. |
+| `companyName` | object | no |  |
+| `companyName.value` | string | no |  |
+| `leadClass` | object | no |  |
+| `leadClass.value` | string | no | Enter a lead class ID configured in Acumatica. |
+| `owner` | object | no |  |
+| `owner.value` | string | no | Enter the Acumatica user ID. If you specify a workgroup, the owner must belong to it. |
+| `address` | object | no |  |
+| `address.addressLine1` | object | no |  |
+| `address.addressLine1.value` | string | no |  |
+| `address.addressLine2` | object | no |  |
+| `address.addressLine2.value` | string | no |  |
+| `address.city` | object | no |  |
+| `address.city.value` | string | no |  |
+| `address.state` | object | no |  |
+| `address.state.value` | string | no | Use the state or province code for the selected country. |
+| `address.postalCode` | object | no |  |
+| `address.postalCode.value` | string | no |  |
+| `address.country` | object | no |  |
+| `address.country.value` | string | no | Use the two-letter country code. |
+| `phone1` | object | no |  |
+| `phone1.value` | string | no |  |
+| `jobTitle` | object | no |  |
+| `jobTitle.value` | string | no |  |
+| `webSite` | object | no |  |
+| `webSite.value` | string | no |  |
+| `source` | object | no |  |
+| `source.value` | list<string> | no | One of: `Campaign`, `Organic Search`, `Other`, `Phone Inquiry`, `Purchased List`, `Referral`, `Web`. |
+| `description` | object | no |  |
+| `description.value` | string | no |  |
+
+### Advanced
+
+| Key | Type | Required | Description |
+| --- | --- | --- | --- |
+| `phone2` | object | no |  |
+| `phone2.value` | string | no |  |
+| `title` | object | no |  |
+| `title.value` | string | no |  |
+| `workgroup` | object | no |  |
+| `workgroup.value` | string | no | Enter the workgroup name as shown in Acumatica. |
+| `contactMethod` | object | no |  |
+| `contactMethod.value` | list<string> | no | One of: `Any`, `Email`, `Fax`, `Mail`, `Phone`. |
+| `doNotEmail` | object | no |  |
+| `doNotEmail.value` | boolean | no |  |
+| `doNotCall` | object | no |  |
+| `doNotCall.value` | boolean | no |  |
 
 ## Response
 
@@ -60,13 +106,17 @@ Arguments go in the `arguments` object of the JSON body ([conventions](../argume
         "value": true
       },
       "businessAccount": {},
-      "companyName": {},
+      "companyName": {
+        "value": "Ava Chen"
+      },
       "contactMethod": {
         "value": "string"
       },
       "convertedBy": {},
       "custom": {},
-      "description": {},
+      "description": {
+        "value": "string"
+      },
       "doNotCall": {
         "value": true
       },
@@ -96,7 +146,9 @@ Arguments go in the `arguments` object of the JSON body ([conventions](../argume
         "value": "Ava"
       },
       "id": "string",
-      "jobTitle": {},
+      "jobTitle": {
+        "value": "string"
+      },
       "languageOrLocale": {},
       "lastIncomingActivity": {},
       "lastModifiedDateTime": {
@@ -135,11 +187,15 @@ Arguments go in the `arguments` object of the JSON body ([conventions](../argume
         "value": "Ava Chen"
       },
       "parentAccount": {},
-      "phone1": {},
+      "phone1": {
+        "value": "string"
+      },
       "phone1Type": {
         "value": "string"
       },
-      "phone2": {},
+      "phone2": {
+        "value": "string"
+      },
       "phone2Type": {
         "value": "string"
       },
@@ -153,15 +209,25 @@ Arguments go in the `arguments` object of the JSON body ([conventions](../argume
       },
       "refContactID": {},
       "rowNumber": 1,
-      "source": {},
+      "source": {
+        "value": "string"
+      },
       "sourceCampaign": {},
       "status": {
         "value": "string"
       },
-      "title": {},
-      "webSite": {},
-      "workgroup": {},
-      "workgroupDescription": {}
+      "title": {
+        "value": "string"
+      },
+      "webSite": {
+        "value": "string"
+      },
+      "workgroup": {
+        "value": "string"
+      },
+      "workgroupDescription": {
+        "value": "string"
+      }
     }
   ],
   "meta": {}
@@ -176,11 +242,13 @@ Arguments go in the `arguments` object of the JSON body ([conventions](../argume
 | `active.value` | boolean |  |
 | `businessAccount` | object |  |
 | `companyName` | object |  |
+| `companyName.value` | string |  |
 | `contactMethod` | object |  |
 | `contactMethod.value` | string |  |
 | `convertedBy` | object |  |
 | `custom` | object |  |
 | `description` | object |  |
+| `description.value` | string |  |
 | `doNotCall` | object |  |
 | `doNotCall.value` | boolean |  |
 | `doNotEmail` | object |  |
@@ -202,6 +270,7 @@ Arguments go in the `arguments` object of the JSON body ([conventions](../argume
 | `firstName.value` | string |  |
 | `id` | string |  |
 | `jobTitle` | object |  |
+| `jobTitle.value` | string |  |
 | `languageOrLocale` | object |  |
 | `lastIncomingActivity` | object |  |
 | `lastModifiedDateTime` | object |  |
@@ -230,9 +299,11 @@ Arguments go in the `arguments` object of the JSON body ([conventions](../argume
 | `ownerEmployeeName.value` | string |  |
 | `parentAccount` | object |  |
 | `phone1` | object |  |
+| `phone1.value` | string |  |
 | `phone1Type` | object |  |
 | `phone1Type.value` | string |  |
 | `phone2` | object |  |
+| `phone2.value` | string |  |
 | `phone2Type` | object |  |
 | `phone2Type.value` | string |  |
 | `phone3` | object |  |
@@ -244,13 +315,18 @@ Arguments go in the `arguments` object of the JSON body ([conventions](../argume
 | `refContactID` | object |  |
 | `rowNumber` | number |  |
 | `source` | object |  |
+| `source.value` | string |  |
 | `sourceCampaign` | object |  |
 | `status` | object |  |
 | `status.value` | string |  |
 | `title` | object |  |
+| `title.value` | string |  |
 | `webSite` | object |  |
+| `webSite.value` | string |  |
 | `workgroup` | object |  |
+| `workgroup.value` | string |  |
 | `workgroupDescription` | object |  |
+| `workgroupDescription.value` | string |  |
 
 ## Native endpoint
 

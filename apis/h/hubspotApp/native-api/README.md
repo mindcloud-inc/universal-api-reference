@@ -1,6 +1,6 @@
 # HubSpot: Native API Reference
 
-A consolidated summary of HubSpot's API configuration and 97 documented operations, with links to official documentation.
+A consolidated summary of HubSpot's API configuration and 98 documented operations, with links to official documentation.
 
 - **Official docs:** https://developers.hubspot.com/docs/api-reference/latest/overview
 - **REST - Query Pagination base URL:** `https://api.hubapi.com`
@@ -80,7 +80,7 @@ Responses from this API use JSON. The next-page cursor is read from `paging.next
 
 - **REST - Body Pagination:** Retry responses with status codes `429,500,502,503,504`. Wait 1000 ms before the first retry. Stop after 3 attempts. Multiply the delay by 2 after each failed attempt.
 
-## Endpoints (97 documented)
+## Endpoints (98 documented)
 
 | Operation | API | Method & path | Vendor docs |
 | --- | --- | --- | --- |
@@ -89,6 +89,7 @@ Responses from this API use JSON. The next-page cursor is read from `paging.next
 | [Archive Task by ID](actions/archive-task-by-id.md) | REST - Query Pagination | `DELETE crm/objects/2026-03/tasks/:taskId` | [docs](https://developers.hubspot.com/docs/api-reference/latest/crm/activities/tasks/guide) |
 | [Associate Task with Project](actions/associate-task-with-project.md) | REST - Query Pagination | `PUT crm/objects/2026-03/tasks/:taskId/associations/default/projects/:projectId` | [docs](https://developers.hubspot.com/docs/api-reference/latest/crm/associations/associate-records/guide) |
 | [Batch Create Orders](actions/batch-create-orders.md) | REST - Query Pagination | `POST crm/v3/objects/orders/batch/create` | [docs](https://developers.hubspot.com/docs/api-reference/crm-orders-v3/batch/post-crm-v3-objects-orders-batch-create) |
+| [Batch Get Tickets](actions/batch-get-tickets.md) | REST - Query Pagination | `POST crm/v3/objects/tickets/batch/read` | [docs](https://developers.hubspot.com/docs/api-reference/crm-tickets-v3/basic/get-crm-v3-objects-tickets) |
 | [Batch Read Contacts](actions/batch-read-contacts.md) | REST - Query Pagination | `POST crm/v3/objects/contacts/batch/read` | [docs](https://developers.hubspot.com/docs/api-reference/crm-contacts-v3/batch/post-crm-v3-objects-contacts-batch-read) |
 | [Batch Read Engagements](actions/batch-read-engagements.md) | REST - Query Pagination | `POST crm/v3/objects/:engagementType/batch/read` | [docs](https://developers.hubspot.com/docs/api-reference/crm-objects-v3/batch/post-crm-v3-objects-objectType-batch-read) |
 | [Batch Read Line Items](actions/batch-read-line-items.md) | REST - Query Pagination | `POST crm/v3/objects/line_items/batch/read` | [docs](https://developers.hubspot.com/docs/api-reference/crm-line-items-v3/batch/post-crm-v3-objects-line_items-batch-read) |

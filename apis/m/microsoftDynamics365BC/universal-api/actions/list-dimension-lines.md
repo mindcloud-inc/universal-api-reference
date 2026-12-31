@@ -49,7 +49,8 @@ Arguments go in the `arguments` object of the JSON body ([conventions](../argume
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |
 | `companyId` | list | no |  |
-| `invoiceId` | list | no |  |
+| `objectId` | list | no |  |
+| `objectType` | string | no |  |
 
 ## Response
 
@@ -57,5 +58,5 @@ The response envelope is `{ "success": true, "data": [...], "meta": {} }`. The `
 
 ## Native endpoint
 
-Through the native Microsoft Dynamics 365 BC API, this operation is `GET https://api.businesscentral.dynamics.com/v2.0/{{credentials.tenantId}}/{{credentials.environment}}/api/v2.0/companies(:companyId)/salesInvoices(:invoiceId)/dimensionSetLines` (base URL `https://api.businesscentral.dynamics.com/v2.0/{{credentials.tenantId}}/{{credentials.environment}}/api/`). The Universal API call above is translated to it by MindCloud, including authentication and pagination. See the [native action reference](../../native-api/actions/list-dimension-lines.md) for the provider-specific parameters and requirements.
+Through the native Microsoft Dynamics 365 BC API, this operation is `GET https://api.businesscentral.dynamics.com/v2.0/{{credentials.tenantId}}/{{credentials.environment}}/api/v2.0/companies(:companyId)/:objectType(:objectId)/dimensionSetLines` (base URL `https://api.businesscentral.dynamics.com/v2.0/{{credentials.tenantId}}/{{credentials.environment}}/api/`). The Universal API call above is translated to it by MindCloud, including authentication and pagination. See the [native action reference](../../native-api/actions/list-dimension-lines.md) for the provider-specific parameters and requirements.
 

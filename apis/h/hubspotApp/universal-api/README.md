@@ -4,7 +4,7 @@ Manage contacts, track deals, run campaigns, and support customers.
 
 - **Interactive docs:** https://mindcloud.co/docs/universal/rest/hubspotApp/latest
 - **Category:** Sales & CRM / CRM
-- **Actions:** 97
+- **Actions:** 98
 - **OpenAPI specification:** [openapi.json](openapi.json)
 - **Vendor website:** https://www.hubspot.com/
 - **Vendor API docs:** https://developers.hubspot.com/docs/api-reference/latest/overview
@@ -29,7 +29,7 @@ curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hubspotApp/actions/
 }'
 ```
 
-## Actions (97)
+## Actions (98)
 
 ### Account Info
 
@@ -291,6 +291,7 @@ curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hubspotApp/actions/
 
 | Action | Operation | Description |
 | --- | --- | --- |
+| [Batch Get Tickets](actions/batch-get-tickets.md) | read | Retrieves tickets in batches from HubSpot. |
 | [Get Ticket by ID](actions/get-ticket-by-id.md) | read | Retrieves a ticket from HubSpot by ID. |
 | [List Tickets](actions/list-tickets.md) | read | Retrieves tickets from HubSpot. |
 | [Search Tickets](actions/search-tickets.md) | read | Finds tickets in HubSpot. |

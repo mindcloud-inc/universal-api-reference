@@ -12,16 +12,12 @@ Start with `"offset": 0`, add `limit` to the offset after each page, and stop wh
 ## Example
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hubspotApp/actions/list-associations/run" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hubspotApp/actions/batch-get-tickets/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
   "connectionId": "'"$CONNECTION_ID"'",
-  "arguments": {
-    "fromObject": "string",
-    "objectId": "string",
-    "toObjectType": "string"
-  },
+  "arguments": {},
   "limit": 25,
   "offset": 0
 }'
@@ -29,6 +25,7 @@ curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hubspotApp/actions/
 
 ## HubSpot actions that support pagination
 
+- [Batch Get Tickets](actions/batch-get-tickets.md)
 - [List Associations](actions/list-associations.md)
 - [List Companies](actions/list-companies.md)
 - [List Contacts](actions/list-contacts.md)

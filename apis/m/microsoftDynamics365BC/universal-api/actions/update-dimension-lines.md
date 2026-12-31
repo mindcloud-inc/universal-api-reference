@@ -1,9 +1,9 @@
-# Microsoft Dynamics 365 BC: Update Dimension Lines Invoice
+# Microsoft Dynamics 365 BC: Update Dimension Lines
 
 
 
 ```
-POST https://connect.mindcloud.co/v2/universal/apps/microsoftDynamics365BC/actions/update-dimension-lines-invoice/run
+POST https://connect.mindcloud.co/v2/universal/apps/microsoftDynamics365BC/actions/update-dimension-lines/run
 ```
 
 Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Microsoft Dynamics 365 BC `connectionId` in the JSON body ([setup](../authentication.md)).
@@ -13,7 +13,7 @@ This action also supports [pagination](../pagination.md) (`limit`, `offset`).
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v2/universal/apps/microsoftDynamics365BC/actions/update-dimension-lines-invoice/run" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/microsoftDynamics365BC/actions/update-dimension-lines/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -25,7 +25,7 @@ curl -X POST "https://connect.mindcloud.co/v2/universal/apps/microsoftDynamics36
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/microsoftDynamics365BC/actions/update-dimension-lines-invoice/run', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/microsoftDynamics365BC/actions/update-dimension-lines/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -49,9 +49,10 @@ Arguments go in the `arguments` object of the JSON body ([conventions](../argume
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |
 | `companyId` | list | no |  |
-| `invoiceId` | list | no |  |
+| `objectId` | list | no |  |
 | `valueCode` | string | no |  |
 | `dimensionSetLineId` | string | no |  |
+| `objectType` | string | no |  |
 
 ## Response
 
@@ -59,5 +60,5 @@ The response envelope is `{ "success": true, "data": [...], "meta": {} }`. The `
 
 ## Native endpoint
 
-Through the native Microsoft Dynamics 365 BC API, this operation is `PATCH https://api.businesscentral.dynamics.com/v2.0/{{credentials.tenantId}}/{{credentials.environment}}/api/v2.0/companies(:companyId)/salesInvoices(:invoiceId)/dimensionSetLines(:dimensionSetLineId)` (base URL `https://api.businesscentral.dynamics.com/v2.0/{{credentials.tenantId}}/{{credentials.environment}}/api/`). The Universal API call above is translated to it by MindCloud, including authentication and pagination. See the [native action reference](../../native-api/actions/update-dimension-lines-invoice.md) for the provider-specific parameters and requirements.
+Through the native Microsoft Dynamics 365 BC API, this operation is `PATCH https://api.businesscentral.dynamics.com/v2.0/{{credentials.tenantId}}/{{credentials.environment}}/api/v2.0/companies(:companyId)/:objectType(:objectId)/dimensionSetLines(:dimensionSetLineId)` (base URL `https://api.businesscentral.dynamics.com/v2.0/{{credentials.tenantId}}/{{credentials.environment}}/api/`). The Universal API call above is translated to it by MindCloud, including authentication and pagination. See the [native action reference](../../native-api/actions/update-dimension-lines.md) for the provider-specific parameters and requirements.
 

@@ -4,7 +4,7 @@ Microsoft Dynamics 365 Business Central
 
 - **Interactive docs:** https://mindcloud.co/docs/universal/rest/microsoftDynamics365BC/latest
 - **Category:** Commerce / ERP
-- **Actions:** 98
+- **Actions:** 100
 - **OpenAPI specification:** [openapi.json](openapi.json)
 
 ## Quickstart
@@ -27,7 +27,7 @@ curl -X POST "https://connect.mindcloud.co/v2/universal/apps/microsoftDynamics36
 }'
 ```
 
-## Actions (98)
+## Actions (100)
 
 ### Addresses
 
@@ -46,6 +46,8 @@ curl -X POST "https://connect.mindcloud.co/v2/universal/apps/microsoftDynamics36
 | Action | Operation | Description |
 | --- | --- | --- |
 | [List Companies](actions/list-companies.md) | read |  |
+| [List Purchase Credit Memo](actions/list-purchase-credit-memo.md) | read |  |
+| [List Purchase Invoice](actions/list-purchase-invoice.md) | read |  |
 | [List Sales People Purchasers](actions/list-sales-people-purchasers.md) | read |  |
 
 ### Customers
@@ -137,7 +139,7 @@ curl -X POST "https://connect.mindcloud.co/v2/universal/apps/microsoftDynamics36
 | [Patch Sales Invoice Itens ODataV4](actions/patch-sales-invoice-itens-o-data-v4.md) | read |  |
 | [Patch Sales Invoice ODataV4](actions/patch-sales-invoice-o-data-v4.md) | create |  |
 | [Update Customer Payment ODataV4](actions/update-customer-payment-o-data-v4.md) | create |  |
-| [Update Dimension Lines Invoice](actions/update-dimension-lines-invoice.md) | read |  |
+| [Update Dimension Lines](actions/update-dimension-lines.md) | read |  |
 
 ### Purchase Order Lines
 
