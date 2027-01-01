@@ -3,7 +3,7 @@
 Ramp through the MindCloud Universal API.
 
 - **Interactive docs:** https://mindcloud.co/docs/universal/rest/ramp/latest
-- **Actions:** 9
+- **Actions:** 17
 - **OpenAPI specification:** [openapi.json](openapi.json)
 - **Vendor API docs:** https://docs.ramp.com/developer-api/v1/overview/introduction
 
@@ -25,14 +25,37 @@ curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ramp/actions/list-v
 }'
 ```
 
-## Actions (9)
+## Actions (17)
+
+### Bills
+
+| Action | Operation | Description |
+| --- | --- | --- |
+| [List Bills](actions/list-bills.md) | read |  |
 
 ### Other
 
 | Action | Operation | Description |
 | --- | --- | --- |
-| [List Purchase Orders](actions/list-purchase-orders.md) | read |  |
 | [List Vendors](actions/list-vendors.md) | read |  |
+
+### Purchase Order Lines
+
+| Action | Operation | Description |
+| --- | --- | --- |
+| [Add Purchase Order Line Items](actions/add-purchase-order-line-items.md) | create |  |
+| [Delete Purchase Order Line Item](actions/delete-purchase-order-line-item.md) | delete |  |
+| [Update Purchase Order Line Item](actions/update-purchase-order-line-item.md) | update |  |
+
+### Purchase Orders
+
+| Action | Operation | Description |
+| --- | --- | --- |
+| [Archive Purchase Order](actions/archive-purchase-order.md) | update |  |
+| [Create Purchase Order](actions/create-purchase-order.md) | create |  |
+| [Fetch Purchase Order](actions/fetch-purchase-order.md) | read |  |
+| [List Purchase Orders](actions/list-purchase-orders.md) | read |  |
+| [Update Purchase Order](actions/update-purchase-order.md) | update |  |
 
 ### Receipts
 

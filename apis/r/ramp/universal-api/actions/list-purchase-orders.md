@@ -8,6 +8,8 @@ POST https://connect.mindcloud.co/v2/universal/apps/ramp/actions/list-purchase-o
 
 Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Ramp `connectionId` in the JSON body ([setup](../authentication.md)).
 
+This action also supports [pagination](../pagination.md) (`limit`, `offset`).
+
 ## Example request
 
 ```bash
@@ -16,7 +18,9 @@ curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ramp/actions/list-p
   -H "Content-Type: application/json" \
   -d '{
   "connectionId": "'"$CONNECTION_ID"'",
-  "arguments": {}
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
 }'
 ```
 
@@ -29,7 +33,9 @@ const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ram
   },
   body: JSON.stringify({
     connectionId,
-    arguments: {}
+    arguments: {},
+    limit: 25,
+    offset: 0
   })
 });
 
@@ -42,35 +48,16 @@ Arguments go in the `arguments` object of the JSON body ([conventions](../argume
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |
-| `accountingFieldSelectionId` | string | no |  |
-| `approvalStatus` | string | no |  |
-| `awaitingApprovalByUserId` | string | no |  |
-| `cardId` | string | no |  |
-| `departmentId` | string | no |  |
-| `entityId` | string | no |  |
-| `fromDate` | string | no |  |
-| `hasNoSyncCommits` | boolean | no |  |
-| `includeMerchantData` | boolean | no |  |
-| `limitId` | string | no |  |
-| `locationId` | string | no |  |
-| `maxAmount` | number | no |  |
-| `merchantId` | string | no |  |
-| `minAmount` | number | no |  |
-| `orderByAmountAsc` | boolean | no |  |
-| `orderByAmountDesc` | boolean | no |  |
-| `orderByDateAsc` | boolean | no |  |
-| `orderByDateDesc` | boolean | no |  |
-| `requiresMemo` | boolean | no |  |
-| `skCategoryId` | string | no |  |
-| `spendProgramId` | string | no |  |
-| `state` | string | no |  |
-| `statementId` | string | no |  |
-| `syncedAfter` | string | no |  |
-| `syncReady` | boolean | no |  |
-| `syncStatus` | string | no |  |
-| `toDate` | string | no |  |
-| `tripId` | string | no |  |
-| `userId` | string | no |  |
+| `creationSource` | list | no | Creation source of the purchase order. One of: `ACCOUNTING_PROVIDER`, `DEVELOPER_API`, `EXTERNAL_IMPORT`, `RAMP`. |
+| `fromCreatedAt` | string | no | Filter for purchase orders that were requested after the given date. Use an ISO 8601 timestamp. |
+| `toCreatedAt` | string | no | Filter for purchase orders that were requested before the given date. Use an ISO 8601 timestamp. |
+| `externalId` | string | no | Filter purchase orders by exact external ID. |
+| `remoteId` | string | no | Filter purchase orders by exact remote ID from the connected accounting provider. |
+| `receiptStatus` | list | no | Receipt status of the purchase order. One of: `FULLY_RECEIVED`, `NOT_RECEIVED`, `OVER_RECEIVED`, `PARTIALLY_RECEIVED`. |
+| `entityId` | string | no | Unique identifier for the associated business entity. Use a UUID. |
+| `spendRequestId` | string | no | Unique identifier for the spend request associated with the purchase order. Use a UUID. |
+| `threeWayMatchEnabled` | boolean | no | Whether three-way match is enabled for the purchase order. |
+| `includeArchived` | boolean | no | Whether to include archived purchase orders. By default, include_archived is false. |
 
 ## Response
 
@@ -78,5 +65,5 @@ The response envelope is `{ "success": true, "data": [...], "meta": {} }`. The `
 
 ## Native endpoint
 
-Through the native Ramp API, this operation is `GET transactions` (base URL `https://{{credentials.environment}}/developer/v1/`). The Universal API call above is translated to it by MindCloud, including authentication. See the [native action reference](../../native-api/actions/list-purchase-orders.md) for the provider-specific parameters and requirements.
+Through the native Ramp API, this operation is `GET purchase-orders` (base URL `https://{{credentials.environment}}/developer/v1/`). The Universal API call above is translated to it by MindCloud, including authentication and pagination. See the [native action reference](../../native-api/actions/list-purchase-orders.md) for the provider-specific parameters and requirements.
 

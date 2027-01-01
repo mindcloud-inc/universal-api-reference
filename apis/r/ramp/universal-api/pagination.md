@@ -28,5 +28,7 @@ curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ramp/actions/get-tr
 ## Ramp actions that support pagination
 
 - [Get Transaction](actions/get-transaction.md)
+- [List Bills](actions/list-bills.md)
+- [List Purchase Orders](actions/list-purchase-orders.md)
 - [List Receipts](actions/list-receipts.md)
 - [List Transactions](actions/list-transactions.md)

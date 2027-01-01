@@ -44,24 +44,29 @@ Example response:
 
 See the full [List Vendors action reference](actions/list-vendors.md), or [try it interactively](https://mindcloud.co/docs/universal/rest/ramp/latest/actions/list-vendors).
 
-## Subscribe To Events
+## Add Purchase Order Line Items
 
-This actions is used in conjunction with the Verify Webhook Endpoint action to register a webhook event in Ramp
+
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ramp/actions/subscribe-to-events/run" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ramp/actions/add-purchase-order-line-items/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
   "connectionId": "'"$CONNECTION_ID"'",
   "arguments": {
-    "endpointURL": "https://example.com"
+    "purchaseOrderId": "string",
+    "lineItems[]": [
+      {}
+    ],
+    "lineItems[].unitPrice": "string",
+    "lineItems[].unitQuantity": "string"
   }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ramp/actions/subscribe-to-events/run', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ramp/actions/add-purchase-order-line-items/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -70,7 +75,10 @@ const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ram
   body: JSON.stringify({
     connectionId,
     arguments: {
-      "endpointURL": "https://example.com"
+      "purchaseOrderId": "string",
+      "lineItems[]": [{}],
+      "lineItems[].unitPrice": "string",
+      "lineItems[].unitQuantity": "string"
     }
   })
 });
@@ -88,4 +96,4 @@ Example response:
 }
 ```
 
-See the full [Subscribe To Events action reference](actions/subscribe-to-events.md), or [try it interactively](https://mindcloud.co/docs/universal/rest/ramp/latest/actions/subscribe-to-events).
+See the full [Add Purchase Order Line Items action reference](actions/add-purchase-order-line-items.md), or [try it interactively](https://mindcloud.co/docs/universal/rest/ramp/latest/actions/add-purchase-order-line-items).
